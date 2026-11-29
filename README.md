@@ -62,7 +62,7 @@ Pick a resource (the platform), then an operation. The first 30 are the endpoint
 | X (Twitter) | Post Search | Find X posts by search terms, most popular or newest first; the terms may use X's own search operators, such as from:handle. | $0.002 a call |
 | Reddit | Post Search | Get a page of Reddit posts matching a search, by relevance, newest or top score, optionally within a period. | $0.002 a call |
 | Any Endpoint | Find | Endpoints for a need described in plain words, with price and parameters | free |
-| Any Endpoint | Call | Any of the 250+ endpoints by its ID | that endpoint's price |
+| Any Endpoint | Call | Any of the 237 endpoints by its ID | that endpoint's price |
 <!-- operations:end -->
 
 Live prices are on each endpoint's page at [dataxapi.com/apis](https://dataxapi.com/apis/?ref=n8n).

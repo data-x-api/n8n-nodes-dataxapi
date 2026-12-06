@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Operations, prices and descriptions brought up to the live DataXAPI catalog.
+- Published from GitHub Actions with an npm provenance statement.
+
 ## 0.2.0
 
 - One operation per DataXAPI endpoint, grouped by platform (Resource), written from the live catalog by

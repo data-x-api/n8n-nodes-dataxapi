@@ -251,6 +251,7 @@ export class DataXApi implements INodeType {
 				displayName: 'Max Pages',
 				name: 'maxPages',
 				type: 'number',
+				required: true,
 				typeOptions: { minValue: 1, maxValue: 100 },
 				default: 1,
 				description: 'Stop after this many pages. Each page is one call, charged on its own; errors are not charged.',
@@ -260,6 +261,7 @@ export class DataXApi implements INodeType {
 				displayName: 'Output',
 				name: 'output',
 				type: 'options',
+				required: true,
 				options: [
 					{
 						name: 'One Item per Result',

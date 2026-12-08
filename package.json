@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-dataxapi",
-	"version": "0.3.0",
+	"version": "0.3.1",
 	"description": "n8n node for DataXAPI: public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu, Kuaishou, TikTok, YouTube, X and Reddit. No platform login; paid per call, errors are not charged.",
 	"license": "MIT",
 	"homepage": "https://github.com/data-x-api/n8n-nodes-dataxapi#readme",

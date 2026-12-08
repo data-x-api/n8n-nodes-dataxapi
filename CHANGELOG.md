@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+- *Output* and version 1's *Max Pages* are marked required (both always have a value), as n8n's package scan asks.
+
 ## 0.3.0
 
 - Node version 2, the default for nodes added from now on. Workflows saved with 0.2.x keep node version 1 and run as

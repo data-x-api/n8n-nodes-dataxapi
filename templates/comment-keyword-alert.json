@@ -55,14 +55,14 @@
         "operation": "call",
         "endpoint": "={{ $json.endpoint }}",
         "parameters": "={{ JSON.stringify($json.params) }}",
-        "maxPages": 1,
-        "options": {},
+        "returnAll": false,
+        "limit": 20,
         "output": "items"
       },
       "id": "9a947bc4-3de5-542a-b5fe-c95a4792fddc",
       "name": "Get comments",
       "type": "n8n-nodes-dataxapi.dataXApi",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         440,
         100

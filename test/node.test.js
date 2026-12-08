@@ -40,9 +40,9 @@ function errorResponse(statusCode, code, charged = false) {
 	};
 }
 
-function run(params, responses, { continueOnFail = false, items = 1 } = {}) {
+function run(params, responses, { continueOnFail = false, items = 1, version = 1 } = {}) {
 	const calls = [];
-	const node = { id: '1', name: 'DataXAPI', type: 'n8n-nodes-dataxapi.dataXApi', typeVersion: 1, position: [0, 0], parameters: {} };
+	const node = { id: '1', name: 'DataXAPI', type: 'n8n-nodes-dataxapi.dataXApi', typeVersion: version, position: [0, 0], parameters: {} };
 	const ctx = {
 		getInputData: () => Array.from({ length: items }, () => ({ json: {} })),
 		getNodeParameter: (name, _i, fallback) => (name in params ? params[name] : fallback),
@@ -249,6 +249,67 @@ test('the node description lists every generated operation under its resource, o
 		for (const o of op.options) assert.match(o.description, /errors are not charged/);
 	}
 	assert.equal(OPERATIONS.length, 34);
+});
+
+// Version 2: optional fields in Options, paging by Return All and Limit.
+const v2 = (params, responses, options = {}) => run(params, responses, { ...options, version: 2 });
+
+test('v2 Limit pages until it has enough results and trims the last page; Return All runs to the last page', async () => {
+	const pages = () => [envelope([{ id: '1' }, { id: '2' }], 'c2'), envelope([{ id: '3' }, { id: '4' }], 'c3'), envelope([{ id: '5' }], null)];
+	let r = v2({ resource: 'douyin', operation: 'douyin.videos.comments.list', id: '769', returnAll: false, limit: 3 }, pages());
+	let [out] = await r.result;
+	assert.equal(r.calls.length, 2);
+	assert.equal(r.calls[1].options.qs.cursor, 'c2');
+	assert.deepEqual(out.map((o) => o.json.id), ['1', '2', '3']);
+	r = v2({ resource: 'douyin', operation: 'douyin.videos.comments.list', id: '769', returnAll: true }, pages());
+	[out] = await r.result;
+	assert.equal(r.calls.length, 3);
+	assert.equal(out.length, 5);
+});
+
+test('v2 Return All stops on a repeated cursor, an empty page or a page with nothing new', async () => {
+	for (const [responses, ids] of [
+		[[envelope([{ id: '1' }], 'c2'), envelope([{ id: '2' }], 'c2'), envelope([{ id: '3' }], 'c4')], ['1', '2']],
+		[[envelope([{ id: '1' }], 'c2'), envelope([], 'c3'), envelope([{ id: '3' }], 'c4')], ['1']],
+		[[envelope([{ id: '1' }], 'c2'), envelope([{ id: '1' }], 'c3'), envelope([{ id: '3' }], 'c4')], ['1']],
+	]) {
+		const r = v2({ resource: 'any', operation: 'call', endpoint: 'douyin.videos.comments.list', parameters: '{"id":"1"}', returnAll: true }, responses);
+		const [out] = await r.result;
+		assert.equal(r.calls.length, 2);
+		assert.deepEqual(out.map((o) => o.json.id), ids);
+	}
+});
+
+test('v2 reads optional fields from Options, required ones from the form', async () => {
+	let r = v2(
+		{ resource: 'douyin', operation: 'douyin.videos.search', query: 'coffee', sort: 'popular', options: { sort: 'latest' }, limit: 1 },
+		[envelope([{ id: '1' }], 'c2')],
+	);
+	await r.result;
+	assert.deepEqual(r.calls[0].options.qs, { query: 'coffee', sort: 'latest' });
+	r = v2({ resource: 'any', operation: 'find', need: 'comments', platform: 'x', options: { platform: 'douyin' } }, [
+		{ statusCode: 200, body: { code: 'ok', data: { matches: [] } } },
+	]);
+	await r.result;
+	assert.deepEqual(r.calls[0].options.qs, { query: 'comments', platform: 'douyin' });
+});
+
+test('v2 form: only required fields on it, the optional ones in an Options collection, no paging cursor', () => {
+	const props = new DataXApi().description.properties;
+	const inV2 = (p) => !p.displayOptions?.show?.['@version'] || p.displayOptions.show['@version'].includes(2);
+	const v2Props = props.filter(inV2);
+	const generated = new Set(OPERATIONS.flatMap((o) => o.fields.map((f) => f.name)));
+	for (const p of v2Props) {
+		if (generated.has(p.name)) assert.equal(p.required, true, `${p.name} is optional and on the form`);
+	}
+	for (const op of OPERATIONS) {
+		const optional = op.fields.filter((f) => !f.required).map((f) => f.name).sort();
+		const collection = v2Props.find((p) => p.name === 'options' && p.displayOptions.show.operation?.[0] === op.endpoint);
+		assert.deepEqual(collection ? collection.options.map((o) => o.name).sort() : [], optional, op.endpoint);
+	}
+	assert.ok(!v2Props.some((p) => ['maxPages', 'platform'].includes(p.name) || p.type === 'notice'));
+	assert.equal(v2Props.find((p) => p.name === 'limit').default, 50);
+	assert.deepEqual(new DataXApi().description.version, [1, 2]);
 });
 
 test('credential uses Bearer auth and a free test request', () => {

@@ -67,9 +67,13 @@
 
 通用设置：
 
-- **Max Pages**（默认 1）：顺着 `page.next_cursor` 往后取，最多取这么多页。每一页是一次收费调用。
+- **Return All** 和 **Limit**（默认 50）：节点自己顺着页往后取，取够 *Limit* 条为止；开 *Return All* 就取到最后一页。接口给回重复的游标、或者一页没有新结果时提前停下。每一页是一次调用，按一次调用计费。
 - **Output**：*One Item per Result*（每条作品、评论或账号是一个 n8n item，可以直接接 Google Sheets、飞书、Slack），或 *One Item per Page*（每次调用一个 item，带 `endpoint`、`params`、`data`、`page`、`billing`、`warnings`）。
-- **Options → Start Cursor**：从之前存下的 `page.next_cursor` 接着取。
+- **Options**：每个操作的可选参数（排序、时间范围、筛选等）都在它的 *Options* 里添加。
+
+不用登录你自己的平台账号，不用 Cookie，不用扫码。每次调用从 DataXAPI 余额里扣，出错不收费。
+
+用 0.1、0.2 版存下的工作流，节点仍是第 1 版（Max Pages、Start Cursor、所有参数都在表单上），照旧能跑；从 0.3 起新加的节点是第 2 版。
 
 出错时节点停下，写明 DataXAPI 的错误码、扣没扣钱；打开 **Continue On Fail** 时错误变成输出里的一条。
 

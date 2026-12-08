@@ -55,14 +55,14 @@
         "operation": "call",
         "endpoint": "={{ $json.endpoint }}",
         "parameters": "={{ JSON.stringify($json.params) }}",
-        "maxPages": 1,
-        "options": {},
+        "returnAll": false,
+        "limit": 10,
         "output": "items"
       },
       "id": "912587b3-6946-5bc2-8206-da8111331295",
       "name": "Get account posts",
       "type": "n8n-nodes-dataxapi.dataXApi",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         440,
         100

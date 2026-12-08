@@ -46,6 +46,32 @@ const LABELS = {
 const SKIP = new Set(['view', 'fields', 'include', 'cursor']);
 const SMALL = new Set(['a', 'an', 'and', 'as', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to']);
 
+// Text in the node and the English README is English only. The catalog's examples are often Chinese search terms:
+// those below are put in English, any other Chinese example falls back to a generic English one, and a Chinese name
+// followed by its English one in brackets ("巨量算数 (the Douyin index)") keeps the English one.
+const CJK = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]/;
+const CJK_RUN = /[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]+/g;
+const EXAMPLES = {
+	咖啡: 'coffee', 露营: 'camping', 博物馆: 'museum', 咖啡店开业: 'coffee shop opening',
+	露营装备推荐: 'camping gear picks', 露营装备: 'camping gear', '36氪': '36Kr', 新能源汽车: 'electric cars',
+	机械键盘: 'mechanical keyboard', 面膜: 'face mask', 咖啡机推荐: 'best coffee machine', 美食: 'food',
+};
+const english = (text) =>
+	CJK.test(text)
+		? text
+				.replace(new RegExp(`${CJK_RUN.source}\\s*\\(([^)]*)\\)`, 'g'), '$1')
+				.replace(CJK_RUN, ' ')
+				.replace(/\s{2,}/g, ' ')
+				.replace(/\s+([,.;:)])/g, '$1')
+				.trim()
+		: text;
+const englishExample = (example) => {
+	if (example === undefined || example === null) return '';
+	const words = (Array.isArray(example) ? example : [example]).map(String);
+	// An unknown Chinese word becomes "coffee"; a list keeps no repeats.
+	return [...new Set(words.map((w) => (CJK.test(w) ? (EXAMPLES[w] ?? 'coffee') : w)))].join(',');
+};
+
 const title = (text) =>
 	text
 		.split(' ')
@@ -73,23 +99,25 @@ const operations = CHOSEN.map((id) => {
 	const resource = RESOURCE_OF[id] ?? cap.namespace;
 	if (!RESOURCES[resource]) throw new Error(`no resource for ${id}`);
 	const prefix = RESOURCES[resource][2];
-	const bare = cap.name.en.startsWith(prefix) ? cap.name.en.slice(prefix.length) : cap.name.en;
+	const nameEn = english(cap.name.en);
+	const bare = nameEn.startsWith(prefix) ? nameEn.slice(prefix.length) : nameEn;
+	const summary = english(cap.summary.en);
 	const fields = Object.entries(cap.params)
 		.filter(([name]) => !SKIP.has(name))
 		.map(([name, spec]) => {
 			const kind = common[name]?.type ?? 'string';
-			const doc = spec.doc?.en ?? common[name]?.en ?? name;
-			const example = Array.isArray(spec.example) ? spec.example.join(',') : spec.example;
+			const doc = english(spec.doc?.en ?? common[name]?.en ?? name);
+			const example = englishExample(spec.example);
 			return {
 				name,
 				displayName: LABELS[name] ?? short(doc),
 				kind: spec.values ? 'options' : kind === 'integer' ? 'number' : 'string',
 				list: kind === 'string[]',
 				required: Boolean(spec.required),
-				options: spec.values ? spec.values.map((v) => ({ name: valueName(v), value: v })) : undefined,
+				options: spec.values ? spec.values.map((v) => ({ name: english(valueName(v)), value: v })) : undefined,
 				default: spec.default ?? '',
 				description: `${doc}${kind === 'string[]' ? '. Several separated by commas' : ''}`,
-				placeholder: example === undefined || example === null ? '' : `e.g. ${example}`,
+				placeholder: example === '' ? '' : `e.g. ${example}`,
 			};
 		})
 		.sort((a, b) => Number(b.required) - Number(a.required));
@@ -97,11 +125,11 @@ const operations = CHOSEN.map((id) => {
 		endpoint: id,
 		resource,
 		name: title(bare),
-		description: `${cap.summary.en} ${price(cap.pricing)}; errors are not charged.`,
+		description: `${summary} ${price(cap.pricing)}; errors are not charged.`,
 		pages: (cap.request_params ?? []).includes('cursor'),
 		fields,
 		zh: { name: cap.name.zh, summary: cap.summary.zh, price: priceZh(cap.pricing) },
-		en: { summary: cap.summary.en, price: price(cap.pricing) },
+		en: { summary, price: price(cap.pricing) },
 	};
 });
 
@@ -110,6 +138,8 @@ const resources = Object.entries(RESOURCES)
 	.map(([key, [en, zh]]) => ({ value: key, name: en, zh }));
 
 const forNode = ({ zh, en, ...op }) => op;
+const leftover = JSON.stringify(operations.map(forNode)).match(CJK_RUN);
+if (leftover) throw new Error(`Chinese text left in the node: ${leftover.join(', ')}`);
 writeFileSync(
 	'nodes/DataXApi/operations.ts',
 	`// Written by scripts/generate-operations.mjs from DataXAPI's catalog ${revision}, price book ${prices.version}.\n` +

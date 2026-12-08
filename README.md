@@ -1,12 +1,12 @@
 # n8n-nodes-dataxapi
 
-An [n8n](https://n8n.io) community node for [DataXAPI](https://dataxapi.com/?ref=n8n): public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu and Kuaishou, plus Douyin's trend index (巨量算数), Xiaohongshu PGY (蒲公英), Douyin Xingtu (星图), TikTok, YouTube, X and Reddit, in workflows and AI agents. 34 ready operations, and all 250+ endpoints through *Any Endpoint*.
+An [n8n](https://n8n.io) community node for [DataXAPI](https://dataxapi.com/?ref=n8n): public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu and Kuaishou, plus the Douyin trend index, Xiaohongshu PGY, Douyin Xingtu, TikTok, YouTube, X and Reddit, in workflows and AI agents. 34 ready operations, and all 250+ endpoints through *Any Endpoint*.
 
 - **No sign-in to your own platform accounts**, no cookies, no QR login.
 - **Pay per call; errors are not charged.** Each operation states its price; with *One Item per Page* output, `billing.amount` says what each call cost (US dollars).
 - **Free trial: up to 333 calls, no card.** Top up from $10; the balance does not expire.
 
-Source: <https://github.com/data-x-api/n8n-nodes-dataxapi> · Contact: support@dataxapi.com · 中文说明：[README.zh-CN.md](README.zh-CN.md)
+Source: <https://github.com/data-x-api/n8n-nodes-dataxapi> · Contact: support@dataxapi.com · In Chinese: [README.zh-CN.md](README.zh-CN.md)
 
 ## Installation
 
@@ -38,7 +38,7 @@ Pick a resource (the platform), then an operation. The first 30 are the endpoint
 | Douyin | User Profile | Get a Douyin user's profile by account ID or profile link: name, handle, bio, follower, following and post counts, total likes, verification; in the full view also what the badge says, whether it is an organisation's or shop's (blue V), whether the profile has a product showcase, whether the account may sell live, and whether it is live now, with the room's ID. | $0.002 a call |
 | Xiaohongshu (RedNote) | Note Detail | Get one Xiaohongshu note by ID or link: title, text, author, engagement counts, images. It also says whether it is a brand partnership note on record. | $0.02 a call |
 | Douyin | User Search | Search Douyin accounts by terms, a page at a time: account ID, display name, avatar, follower count, post count, total likes. | $0.002 a call |
-| Douyin | Trend-index Keyword Trends | Get the day-by-day search index and composite index of a keyword, or of one to five keywords at once, on Douyin over a date range, from 巨量算数 (the Douyin index), with the daily averages of the period, of the one before and of a year earlier. An index is the platform's score of volume, not a count of searches; days are calendar days in China time (UTC+8). | $0.006 a call |
+| Douyin | Trend-index Keyword Trends | Get the day-by-day search index and composite index of a keyword, or of one to five keywords at once, on Douyin over a date range, from the Douyin index, with the daily averages of the period, of the one before and of a year earlier. An index is the platform's score of volume, not a count of searches; days are calendar days in China time (UTC+8). | $0.006 a call |
 | Douyin | Hot Search Board | Get a Douyin hot list: hot searches, rising topics, topic ranking, top search terms or the music chart, with rank and heat. | $0.002 a call |
 | WeChat Search | Articles and Videos | Get a page of WeChat Search results for search terms: Official Account articles and Channels videos mixed, each saying in type whether it is an article or a video; by relevance, newest or hottest, filtered by time posted, or articles only or videos only: title or description, the source account's name, time published, an article's link (with a band of reads on some), a video's likes and saves. WeChat Search gives no account ID. | $0.02 a call |
 | WeChat Channels | Video Search | Get a page of WeChat Channels videos for search terms through WeChat Search, by relevance, newest or hottest, filtered by time posted: description, the account's name and avatar, time published, likes and saves, length, cover. WeChat Search gives no account ID, and a video's ID is an encrypted one starting with export/: given as export_id to wechat_channels.videos.get it yields the numeric ID, the video file's address and the key that decrypts it; it expires, so use it soon. | $0.02 a call |
@@ -69,9 +69,13 @@ Live prices are on each endpoint's page at [dataxapi.com/apis](https://dataxapi.
 
 Common settings:
 
-- **Max Pages** (default 1): follow `page.next_cursor` until this many pages. Each page is one charged call.
+- **Return All** and **Limit** (default 50): the node follows the pages itself, until it has *Limit* results or, with *Return All*, to the last page. It stops early if the API repeats a cursor or a page brings nothing new. Each page is one call and is charged as one call.
 - **Output**: *One Item per Result* (each post, comment or account becomes an n8n item) or *One Item per Page* (each call becomes one item with `endpoint`, `params`, `data`, `page`, `billing` and `warnings`).
-- **Options → Start Cursor**: continue from a `page.next_cursor` you saved earlier.
+- **Options**: each operation's optional fields (sort, time range, filters and so on) are in its *Options* collection.
+
+No sign-in to your own platform accounts is needed, no cookies and no QR login. Every call is charged from your DataXAPI balance; errors are not charged.
+
+Workflows saved with versions 0.1 and 0.2 of this node keep their node version 1 (Max Pages, Start Cursor, every field on the form) and run as before. A node added from 0.3 on is version 2.
 
 Errors stop the node with the DataXAPI error code and whether anything was charged; with **Continue On Fail** they become output items instead.
 

@@ -58,14 +58,14 @@
         "operation": "call",
         "endpoint": "={{ $json.endpoint }}",
         "parameters": "={{ JSON.stringify($json.params) }}",
-        "maxPages": 1,
-        "options": {},
+        "returnAll": false,
+        "limit": 5,
         "output": "pages"
       },
       "id": "44a42137-1ddf-5f52-a7d6-0147081bfc39",
       "name": "Search posts",
       "type": "n8n-nodes-dataxapi.dataXApi",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         440,
         100

@@ -53,6 +53,12 @@ for (const file of templates) {
 	});
 }
 
+test('the node and the English README carry no Chinese text', () => {
+	for (const file of ['README.md', 'nodes/DataXApi/operations.ts', 'nodes/DataXApi/DataXApi.node.ts']) {
+		assert.ok(!/[\u2e80-\u9fff\uf900-\ufaff\uff00-\uffef\u3000-\u303f]/.test(fs.readFileSync(path.join(root, file), 'utf8')), file);
+	}
+});
+
 test('public text keeps to the wording rules', () => {
 	const forbidden = /tikhub|scrapecreators|rnote\.dev|twitterapi\.io|justoneapi|just one api|极致了|上游|供应商|转售|退款|refund/i;
 	for (const file of ['README.md', 'README.zh-CN.md', 'templates/README.md', 'nodes/DataXApi/operations.ts', ...templates.map((t) => `templates/${t}`)]) {

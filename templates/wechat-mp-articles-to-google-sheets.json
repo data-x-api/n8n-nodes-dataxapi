@@ -41,14 +41,14 @@
         "resource": "wechat_mp",
         "operation": "wechat_mp.accounts.articles.list",
         "id": "gh_13c97ab93ce8",
-        "maxPages": 1,
-        "output": "items",
-        "options": {}
+        "returnAll": false,
+        "limit": 10,
+        "output": "items"
       },
       "id": "e8a1f296-1973-585f-8080-e94908e22f5c",
       "name": "Get Official Account articles",
       "type": "n8n-nodes-dataxapi.dataXApi",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         220,
         100

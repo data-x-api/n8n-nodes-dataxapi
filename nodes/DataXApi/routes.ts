@@ -1,7 +1,7 @@
 // Turns the node's fields into one DataXAPI request.
 
 import { OPERATIONS } from './operations';
-import type { Operation } from './types';
+import type { Field, Operation } from './types';
 
 export type Params = Record<string, unknown>;
 
@@ -24,11 +24,11 @@ export function operation(endpoint: string): Operation {
 }
 
 // Reads one generated operation's fields through `get`.
-export function operationRoute(endpoint: string, get: (name: string) => unknown): Route {
+export function operationRoute(endpoint: string, get: (field: Field) => unknown): Route {
 	const op = operation(endpoint);
 	const params: Params = {};
 	for (const field of op.fields) {
-		const raw = get(field.name);
+		const raw = get(field);
 		// A number field cannot be left empty in n8n; 0 on an optional one means not set.
 		const unset = field.kind === 'number' && !field.required && Number(raw) === 0;
 		if (unset || raw === undefined || raw === null || (typeof raw === 'string' && raw.trim() === '')) {

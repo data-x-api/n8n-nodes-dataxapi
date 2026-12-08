@@ -1,4 +1,4 @@
-// Written by scripts/generate-operations.mjs from DataXAPI's catalog f063a443a14d701d, price book 73.
+// Written by scripts/generate-operations.mjs from DataXAPI's catalog 46b6def9212758f1, price book 74.
 // Do not edit by hand: run the script again.
 
 import type { Operation, Resource } from './types';
@@ -74,7 +74,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 咖啡"
+				"placeholder": "e.g. coffee"
 			},
 			{
 				"name": "sort",
@@ -169,7 +169,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 露营"
+				"placeholder": "e.g. camping"
 			},
 			{
 				"name": "sort",
@@ -235,7 +235,7 @@ export const OPERATIONS: Operation[] = [
 				"list": false,
 				"required": true,
 				"default": "",
-				"description": "The account's original ID, mostly starting with gh_ but not always, not the account's name; knowing only the name, find it with wechat.accounts.search and take id",
+				"description": "The account's original ID, mostly starting with gh_ but not always. The account's name in Chinese works too: we look up its ID with wechat.accounts.search first, charged as one more call",
 				"placeholder": "e.g. gh_13c97ab93ce8"
 			},
 			{
@@ -375,7 +375,7 @@ export const OPERATIONS: Operation[] = [
 				"list": false,
 				"required": false,
 				"default": "",
-				"description": "Link to the profile, pasted as it is: the https://www.douyin.com/user/… web link, the page a share opens on a phone, the v.douyin.com short link the app copies, or a whole share text with one of these in it. A short link is opened once to see which account it leads to",
+				"description": "Link to the profile, pasted as it is: the https://www.douyin.com/user/… web link, the page a share opens on a phone, the v.douyin.com short link the app copies, or a whole share text with one of these in it. A short link is opened once to see which account it leads to. A link to one of its videos works too: we find who posted it with douyin.videos.get first, charged as one more call",
 				"placeholder": "e.g. https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8"
 			}
 		]
@@ -423,7 +423,7 @@ export const OPERATIONS: Operation[] = [
 				"list": false,
 				"required": false,
 				"default": "",
-				"description": "Link to the profile, pasted as it is: the https://www.douyin.com/user/… web link, the page a share opens on a phone, the v.douyin.com short link the app copies, or a whole share text with one of these in it. A short link is opened once to see which account it leads to",
+				"description": "Link to the profile, pasted as it is: the https://www.douyin.com/user/… web link, the page a share opens on a phone, the v.douyin.com short link the app copies, or a whole share text with one of these in it. A short link is opened once to see which account it leads to. A link to one of its videos works too: we find who posted it with douyin.videos.get first, charged as one more call",
 				"placeholder": "e.g. https://www.douyin.com/user/MS4wLjABAAAAZ0aPDJzFhBrs0q3wVsp2a9WWrBuAUMsVyygoaO0bCw8"
 			}
 		]
@@ -472,7 +472,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 博物馆"
+				"placeholder": "e.g. museum"
 			}
 		]
 	},
@@ -480,7 +480,7 @@ export const OPERATIONS: Operation[] = [
 		"endpoint": "douyin.index.keywords.history",
 		"resource": "douyin",
 		"name": "Trend-index Keyword Trends",
-		"description": "Get the day-by-day search index and composite index of a keyword, or of one to five keywords at once, on Douyin over a date range, from 巨量算数 (the Douyin index), with the daily averages of the period, of the one before and of a year earlier. An index is the platform's score of volume, not a count of searches; days are calendar days in China time (UTC+8). $0.006 a call; errors are not charged.",
+		"description": "Get the day-by-day search index and composite index of a keyword, or of one to five keywords at once, on Douyin over a date range, from the Douyin index, with the daily averages of the period, of the one before and of a year earlier. An index is the platform's score of volume, not a count of searches; days are calendar days in China time (UTC+8). $0.006 a call; errors are not charged.",
 		"pages": false,
 		"fields": [
 			{
@@ -491,7 +491,7 @@ export const OPERATIONS: Operation[] = [
 				"required": false,
 				"default": "",
 				"description": "One keyword, at most 50 characters and without a comma; letter case does not matter",
-				"placeholder": "e.g. 咖啡"
+				"placeholder": "e.g. coffee"
 			},
 			{
 				"name": "keywords",
@@ -501,7 +501,7 @@ export const OPERATIONS: Operation[] = [
 				"required": false,
 				"default": "",
 				"description": "One to five keywords, each at most 50 characters and without a comma; letter case does not matter. One item comes back per keyword that has figures; a keyword the index does not cover is not in the answer. Several separated by commas",
-				"placeholder": "e.g. 咖啡,CityWalk"
+				"placeholder": "e.g. coffee,CityWalk"
 			},
 			{
 				"name": "since",
@@ -581,7 +581,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 咖啡店开业"
+				"placeholder": "e.g. coffee shop opening"
 			},
 			{
 				"name": "sort",
@@ -668,7 +668,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 露营装备推荐"
+				"placeholder": "e.g. camping gear picks"
 			},
 			{
 				"name": "sort",
@@ -735,7 +735,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "The account's name, or a keyword",
-				"placeholder": "e.g. 36氪"
+				"placeholder": "e.g. 36Kr"
 			}
 		]
 	},
@@ -841,7 +841,7 @@ export const OPERATIONS: Operation[] = [
 				"list": false,
 				"required": true,
 				"default": "",
-				"description": "The Channels account's ID, starting with v2_ and ending in @finder. Find it by name with wechat_channels.users.search, or look up one of its videos with wechat_channels.videos.get (by share link or a search result's export_id): the author.id returned is it. The sph… ID the app shows is not it",
+				"description": "The Channels account's ID, starting with v2_ and ending in @finder. It is the author.id wechat_channels.videos.get returns for one of its videos (by share link or a search result's export_id); the sph… ID the app shows is not it. The account's exact name in Chinese works too: we look up its ID with wechat_channels.users.search first, charged as one more call",
 				"placeholder": "e.g. v2_060000231003b20faec8c5e5811dc3ddce02ec30b0772029a703e1b9f446ba147658bbcfab81@finder"
 			}
 		]
@@ -890,7 +890,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 新能源汽车"
+				"placeholder": "e.g. electric cars"
 			}
 		]
 	},
@@ -909,7 +909,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 机械键盘"
+				"placeholder": "e.g. mechanical keyboard"
 			},
 			{
 				"name": "sort",
@@ -981,7 +981,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "One keyword",
-				"placeholder": "e.g. 面膜"
+				"placeholder": "e.g. face mask"
 			}
 		]
 	},
@@ -1038,7 +1038,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "One keyword; letter case does not matter",
-				"placeholder": "e.g. 露营"
+				"placeholder": "e.g. camping"
 			},
 			{
 				"name": "until",
@@ -1067,7 +1067,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 咖啡机推荐"
+				"placeholder": "e.g. best coffee machine"
 			},
 			{
 				"name": "type",
@@ -1130,7 +1130,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms",
-				"placeholder": "e.g. 露营装备"
+				"placeholder": "e.g. camping gear"
 			},
 			{
 				"name": "sort",
@@ -1221,7 +1221,7 @@ export const OPERATIONS: Operation[] = [
 				"required": true,
 				"default": "",
 				"description": "Search terms, matched against creators' names",
-				"placeholder": "e.g. 美食"
+				"placeholder": "e.g. food"
 			},
 			{
 				"name": "followers_min",

@@ -14,6 +14,11 @@ Templates that watch several platforms list one item per account, post or keywor
 
 盯多个平台的模板，在 Code 节点里每个账号、作品或关键词列一条，写明要调的接口和参数，交给 DataXAPI 节点的 **Any Endpoint → Call**。别的接口用 **Any Endpoint → Find** 找，免费。
 
+The DataXAPI node's **Limit** in each template is set to about one page of results, so a run usually makes one call
+per account, post or keyword. Each page the node fetches is one call, charged as one call.
+
+模板里 DataXAPI 节点的 **Limit** 都设在大约一页的条数，所以通常每个账号、作品或关键词每次运行只调用一次。节点每多取一页就多一次收费调用。
+
 The "seen before" check uses n8n workflow static data, which is saved only in production runs of an active workflow,
 not in manual test runs.
 
@@ -24,10 +29,10 @@ not in manual test runs.
 **EN.** Every day at 9:00, reads the newest page (about 10 articles) of one WeChat Official Account and appends the
 articles not seen before to a Google Sheet (columns `id`, `title`, `url`, `published_at`, `digest`).
 Calls: 1 a run, endpoint `wechat_mp.accounts.articles.list` at $0.02 a call, so $0.02 a day per account. An account
-that publishes more than a page a day needs **Max Pages** raised, one more call per page.
+that publishes more than a page a day needs **Limit** raised, one more call per page.
 
 **中文。** 每天 9:00 读一个公众号的第一页（新发的在前，约 10 篇），把没见过的文章追加到 Google Sheets（列：`id`、`title`、`url`、`published_at`、`digest`）。
-调用：每次运行 1 次，接口 `wechat_mp.accounts.articles.list` 每次 $0.02，即每个号每天 $0.02。一天发文超过一页的号要调大 **Max Pages**，每多一页多一次调用。
+调用：每次运行 1 次，接口 `wechat_mp.accounts.articles.list` 每次 $0.02，即每个号每天 $0.02。一天发文超过一页的号要调大 **Limit**，每多一页多一次调用。
 
 ## 2. `competitor-new-posts-to-webhook.json`
 

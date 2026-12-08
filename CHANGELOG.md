@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0
+
+- Node version 2, the default for nodes added from now on. Workflows saved with 0.2.x keep node version 1 and run as
+  before.
+- Paging: *Return All* and *Limit* (default 50) replace *Max Pages* and *Options → Start Cursor*; the node follows
+  `next_cursor` itself and stops on the last page, a repeated cursor or a page with nothing new. Each page is one call,
+  charged as one call.
+- Each operation's optional fields, and *Platform* under *Any Endpoint → Find*, are in an *Options* collection.
+- The setup notice on the form is gone; the sign-in and billing notes are in the README.
+- Examples and descriptions are in English: `scripts/generate-operations.mjs` puts the catalog's Chinese examples in
+  English, so regenerating keeps them so.
+- Operations, prices and descriptions brought up to the live DataXAPI catalog.
+
 ## 0.2.1
 
 - Operations, prices and descriptions brought up to the live DataXAPI catalog.

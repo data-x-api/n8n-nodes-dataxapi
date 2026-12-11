@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2
+
+- Metadata only, no change in behavior: `nodeVersion` in `DataXApi.node.json` now reads `2.0`, matching the node's
+  default version 2 since 0.3.0. Parameters, results and node version 1 are unchanged.
+
 ## 0.3.1
 
 - *Output* and version 1's *Max Pages* are marked required (both always have a value), as n8n's package scan asks.

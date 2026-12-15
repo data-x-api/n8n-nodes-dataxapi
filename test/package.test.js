@@ -59,9 +59,23 @@ test('the node and the English README carry no Chinese text', () => {
 	}
 });
 
+const publicFiles = ['README.md', 'README.zh-CN.md', 'templates/README.md', 'nodes/DataXApi/operations.ts', ...templates.map((t) => `templates/${t}`)];
+
 test('public text keeps to the wording rules', () => {
-	const forbidden = /tikhub|scrapecreators|rnote\.dev|twitterapi\.io|justoneapi|just one api|极致了|上游|供应商|转售|退款|refund/i;
-	for (const file of ['README.md', 'README.zh-CN.md', 'templates/README.md', 'nodes/DataXApi/operations.ts', ...templates.map((t) => `templates/${t}`)]) {
+	const forbidden = /上游|供应商|转售|退款|refund/i;
+	for (const file of publicFiles) {
 		assert.ok(!forbidden.test(fs.readFileSync(path.join(root, file), 'utf8')), file);
+	}
+});
+
+// The names public text must not carry are kept outside the repository: one regular expression per line in the file
+// DATAXAPI_PUBLIC_WORDS points to, or ~/.config/dataxapi/public-words.txt. Without either this check is skipped.
+const namesFile = process.env.DATAXAPI_PUBLIC_WORDS || path.join(require('node:os').homedir(), '.config', 'dataxapi', 'public-words.txt');
+const names = fs.existsSync(namesFile) ? fs.readFileSync(namesFile, 'utf8').split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#')) : [];
+
+test('public text names no one on the private list', { skip: names.length === 0 && `name check skipped: no list at ${namesFile} (set DATAXAPI_PUBLIC_WORDS)` }, () => {
+	const pattern = new RegExp(names.map((name) => `(?:${name})`).join('|'), 'i');
+	for (const file of publicFiles) {
+		assert.ok(!pattern.test(fs.readFileSync(path.join(root, file), 'utf8')), file);
 	}
 });

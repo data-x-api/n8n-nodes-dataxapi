@@ -154,25 +154,18 @@ function table(lang) {
 	const resourceOf = (op) => resources.find((r) => r.value === op.resource);
 	if (lang === 'zh') {
 		lines.push('| 平台 | 操作 | 拿到什么 | 价格 |', '|---|---|---|---|');
-		for (const op of operations) lines.push(`| ${resourceOf(op).zh} | ${op.zh.name} | ${op.zh.summary} | ${op.zh.price} |`);
+		for (const op of operations) lines.push(`| ${resourceOf(op).zh} | ${op.zh.name} | ${op.zh.summary} | ${op.zh.price.replace(" 一次", " 起 / 次").replace("，一次最多", " 起，一次最多")} |`);
 		lines.push('| 任意接口 | 找接口 | 用一句话描述要的数据，列出能用的接口、价格和参数 | 免费 |');
 		lines.push('| 任意接口 | 调用 | 按接口编号和参数调用同步接口 | 按该接口的价格 |');
 	} else {
 		lines.push('| Resource | Operation | What it returns | Price |', '|---|---|---|---|');
-		for (const op of operations) lines.push(`| ${resourceOf(op).name} | ${op.name} | ${op.en.summary} | ${op.en.price} |`);
+		for (const op of operations) lines.push(`| ${resourceOf(op).name} | ${op.name} | ${op.en.summary} | from ${op.en.price} |`);
 		lines.push('| Any Endpoint | Find | Endpoints for a need described in plain words, with price and parameters | free |');
 		lines.push("| Any Endpoint | Call | A synchronous endpoint by ID | that endpoint's price |");
 	}
-	const sync = capabilities.filter((c) => !c.async);
-	const platforms = new Set(sync.map((c) => c.namespace)).size;
-	const categories = new Set(sync.map((c) => c.category));
-	const names = Object.entries(catalog.data.categories)
-		.filter(([id]) => categories.has(id))
-		.map(([, label]) => label[lang]);
-	const jobs = capabilities.length - sync.length;
 	lines.push('', lang === 'zh'
-		? `通用调用支持 ${sync.length} 个同步接口，涉及 ${platforms} 个平台、${names.length} 个分类（${names.join('、')}）。另有 ${jobs} 个异步接口需要报价和下单，请用 [MCP](https://dataxapi.com/zh/mcp/)。`
-		: `Call supports ${sync.length} synchronous endpoints on ${platforms} platforms in ${names.length} categories (${names.join(', ')}). For the ${jobs} asynchronous endpoints, use [MCP](https://dataxapi.com/mcp/) to get a quote and place a job.`);
+		? '通用调用支持同步接口。ChatGPT 回答和引用等异步任务需要先报价再提交，可通过 [MCP](https://dataxapi.com/zh/mcp/?ref=n8n) 完成。'
+		: 'Call accepts synchronous endpoints. For jobs such as ChatGPT answers with citations, use [MCP](https://dataxapi.com/mcp/?ref=n8n) to request a quote and submit the job.');
 	return lines.join('\n');
 }
 const START = '<!-- operations:start -->';

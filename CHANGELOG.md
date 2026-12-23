@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3
+
+- Any Endpoint sends URL lists as JSON in a single POST request for Google redirect link resolution.
+- Find returns synchronous endpoints that Call can use. The English and Chinese operation tables now report synchronous coverage from the live catalog.
+
 ## 0.3.2
 
 - Metadata only, no change in behavior: `nodeVersion` in `DataXApi.node.json` now reads `2.0`, matching the node's

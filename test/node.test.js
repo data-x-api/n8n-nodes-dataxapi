@@ -165,6 +165,7 @@ test('find is the free catalog search and returns one item per endpoint', async 
 								pricing: { per: 'call', price: '0.02' },
 								example: { params: { url: 'https://mp.weixin.qq.com/s?__biz=1' } },
 							},
+							{ type: 'capability', id: 'chatgpt.answers.get', async: true },
 							{ type: 'board', id: 'x' },
 						],
 					},
@@ -193,6 +194,16 @@ test('call any endpoint: GET with joined lists, POST when ids are given', async 
 	await r.result;
 	assert.equal(r.calls[0].options.method, 'POST');
 	assert.deepEqual(r.calls[0].options.body, { ids: ['1', '2'] });
+	assert.equal(r.calls[0].options.qs, undefined);
+});
+
+test('a URL list goes in a single POST body', async () => {
+	const parameters = { urls: ['https://www.google.com/url?q=https%3A%2F%2Fexample.org%2F'] };
+	const r = run({ resource: 'any', operation: 'call', endpoint: 'google_search.links.list', parameters }, [envelope([])]);
+	await r.result;
+	assert.equal(r.calls.length, 1);
+	assert.equal(r.calls[0].options.method, 'POST');
+	assert.deepEqual(r.calls[0].options.body, parameters);
 	assert.equal(r.calls[0].options.qs, undefined);
 });
 

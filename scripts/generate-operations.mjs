@@ -156,13 +156,23 @@ function table(lang) {
 		lines.push('| 平台 | 操作 | 拿到什么 | 价格 |', '|---|---|---|---|');
 		for (const op of operations) lines.push(`| ${resourceOf(op).zh} | ${op.zh.name} | ${op.zh.summary} | ${op.zh.price} |`);
 		lines.push('| 任意接口 | 找接口 | 用一句话描述要的数据，列出能用的接口、价格和参数 | 免费 |');
-		lines.push('| 任意接口 | 调用 | 用接口编号加参数调用全部 237 个接口里的任何一个 | 按该接口的价格 |');
+		lines.push('| 任意接口 | 调用 | 按接口编号和参数调用同步接口 | 按该接口的价格 |');
 	} else {
 		lines.push('| Resource | Operation | What it returns | Price |', '|---|---|---|---|');
 		for (const op of operations) lines.push(`| ${resourceOf(op).name} | ${op.name} | ${op.en.summary} | ${op.en.price} |`);
 		lines.push('| Any Endpoint | Find | Endpoints for a need described in plain words, with price and parameters | free |');
-		lines.push("| Any Endpoint | Call | Any of the 237 endpoints by its ID | that endpoint's price |");
+		lines.push("| Any Endpoint | Call | A synchronous endpoint by ID | that endpoint's price |");
 	}
+	const sync = capabilities.filter((c) => !c.async);
+	const platforms = new Set(sync.map((c) => c.namespace)).size;
+	const categories = new Set(sync.map((c) => c.category));
+	const names = Object.entries(catalog.data.categories)
+		.filter(([id]) => categories.has(id))
+		.map(([, label]) => label[lang]);
+	const jobs = capabilities.length - sync.length;
+	lines.push('', lang === 'zh'
+		? `通用调用支持 ${sync.length} 个同步接口，涉及 ${platforms} 个平台、${names.length} 个分类（${names.join('、')}）。另有 ${jobs} 个异步接口需要报价和下单，请用 [MCP](https://dataxapi.com/zh/mcp/)。`
+		: `Call supports ${sync.length} synchronous endpoints on ${platforms} platforms in ${names.length} categories (${names.join(', ')}). For the ${jobs} asynchronous endpoints, use [MCP](https://dataxapi.com/mcp/) to get a quote and place a job.`);
 	return lines.join('\n');
 }
 const START = '<!-- operations:start -->';

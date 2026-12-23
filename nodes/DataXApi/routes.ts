@@ -13,7 +13,7 @@ export interface Route {
 export const ENDPOINT_ID = /^[a-z0-9_]+(\.[a-z0-9_]+)+$/;
 
 // A request carrying one of these goes as POST with a JSON body.
-export const BODY_PARAMS = ['ids', 'keywords'];
+export const BODY_PARAMS = ['ids', 'keywords', 'urls'];
 
 export class RouteError extends Error {}
 

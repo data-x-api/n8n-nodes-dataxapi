@@ -65,13 +65,13 @@ function operationProperties(): INodeProperties[] {
 			{
 				name: 'Call',
 				value: 'call',
-				description: "Call any of DataXAPI's 237 endpoints by its ID, at that endpoint's price",
+				description: 'Call a synchronous endpoint by ID at its listed price',
 				action: 'Call any endpoint',
 			},
 			{
 				name: 'Find',
 				value: 'find',
-				description: 'Free: endpoints for a need described in plain words, with price and parameters',
+				description: 'Free: synchronous endpoints for a need described in plain words, with price and parameters',
 				action: 'Find an endpoint',
 			},
 		],
@@ -492,7 +492,7 @@ async function findEndpoints(
 	if (statusCode < 200 || statusCode >= 300) return { error: apiError(ctx, itemIndex, statusCode, body) };
 	const data = (body.data ?? {}) as IDataObject;
 	const matches = ((data.matches ?? []) as IDataObject[])
-		.filter((m) => m.type === 'capability')
+		.filter((m) => m.type === 'capability' && m.async !== true)
 		.map((m) => {
 			const pricing = (m.pricing ?? {}) as IDataObject;
 			return {

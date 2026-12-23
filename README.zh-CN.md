@@ -1,6 +1,6 @@
 # n8n-nodes-dataxapi（中文说明）
 
-给 [n8n](https://n8n.io) 用的 [DataXAPI](https://dataxapi.com/zh/?ref=n8n) 社区节点：在工作流和 AI Agent 里取抖音、小红书、微信公众号、视频号、微博、B站、知乎、快手的公开数据，也能取巨量算数（抖音指数）、蒲公英、星图，以及 TikTok、YouTube、X、Reddit。34 个现成操作，另外用“任意接口”能用到全部 237 个接口。
+给 [n8n](https://n8n.io) 用的 [DataXAPI](https://dataxapi.com/zh/?ref=n8n) 社区节点：在工作流和 AI Agent 里取抖音、小红书、微信公众号、视频号、微博、B站、知乎、快手的公开数据，也能取巨量算数（抖音指数）、蒲公英、星图，以及 TikTok、YouTube、X、Reddit。可以选 34 个预设操作，也可以用“任意接口”按编号调用同步接口。
 
 - **不用登录你自己的平台账号**，不用 Cookie、不用扫码。
 - **按次付费，出错不收费。**每个操作写明了价格，`One Item per Page` 输出里的 `billing.amount` 写明这次扣了多少（美元）。
@@ -20,7 +20,7 @@
 
 ## 操作
 
-先选平台（Resource），再选操作。排在前面的 30 个，是 DataXAPI 的客户近 30 天里用得最多的接口。
+例如，在美国区 App Store 搜索咖啡应用，选“Any Endpoint → Call”，接口编号填 `app_store.apps.search`，JSON 参数填 `{"query":"coffee","region":"us"}`。运行前先核对[价格](https://dataxapi.com/zh/apis/app_store/apps/search/)。
 
 <!-- operations:start -->
 | 平台 | 操作 | 拿到什么 | 价格 |
@@ -60,7 +60,9 @@
 | X（推特） | X 帖子搜索 | 按搜索词找 X 帖子，可按热门或最新排；搜索词里可以用 X 自己的搜索语法，如 from:账号名。 | $0.002 一次 |
 | Reddit | Reddit 帖子搜索 | 按搜索词取一页 Reddit 帖子，可按相关、最新或最高分排，可限定发布时间。 | $0.002 一次 |
 | 任意接口 | 找接口 | 用一句话描述要的数据，列出能用的接口、价格和参数 | 免费 |
-| 任意接口 | 调用 | 用接口编号加参数调用全部 237 个接口里的任何一个 | 按该接口的价格 |
+| 任意接口 | 调用 | 按接口编号和参数调用同步接口 | 按该接口的价格 |
+
+通用调用支持 431 个同步接口，涉及 61 个平台、7 个分类（社交媒体、达人、广告、电商、搜索与 SEO、应用与点评、招聘与房产）。另有 62 个异步接口需要报价和下单，请用 [MCP](https://dataxapi.com/zh/mcp/)。
 <!-- operations:end -->
 
 价格以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=n8n) 上的接口页为准。
@@ -82,7 +84,7 @@
 - **竞品公众号新文章进表格**：Schedule Trigger 每天 9 点 → 微信公众号 *Articles* 取最新一页 → Code 节点去掉见过的 → Google Sheets 追加。每个号每天 $0.02。
 - **小红书品牌口碑日报**：*Note Search* 搜品牌名、排序 latest → 对点赞最多的几篇 *Note Comments* → AI 节点归类好评、差评、问题 → 发到飞书或 Slack。
 - **选题前看热度**：抖音 *Trend-index Keyword Trends* 一次查 1 到 5 个词的逐日搜索指数 → *Trend-index Related Keywords* → AI 节点判断哪个词在涨。
-- **给 AI Agent 当工具**：节点可以直接挂到 AI Agent 上，字段用 `{{ $fromAI('query', '要搜的关键词') }}` 让模型来填。要用全部接口，给 Agent 加 *Any Endpoint → Find*（免费）和 *Call*，或者在 MCP Client Tool 里填 `https://api.dataxapi.com/mcp`。
+- **给 AI Agent 当工具**：节点可以直接挂到 AI Agent 上，字段用 `{{ $fromAI('query', '要搜的关键词') }}` 让模型来填。要用同步接口，给 Agent 加 *Any Endpoint → Find*（免费）和 *Call*，或者在 MCP Client Tool 里填 `https://api.dataxapi.com/mcp`。
 
 可导入的工作流模板在 [templates/](templates/README.md)。
 

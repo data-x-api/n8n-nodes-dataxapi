@@ -1,6 +1,6 @@
 # n8n-nodes-dataxapi
 
-An [n8n](https://n8n.io) community node for [DataXAPI](https://dataxapi.com/?ref=n8n): public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu and Kuaishou, plus the Douyin trend index, Xiaohongshu PGY, Douyin Xingtu, TikTok, YouTube, X and Reddit, in workflows and AI agents. 34 ready operations, and all 250+ endpoints through *Any Endpoint*.
+An [n8n](https://n8n.io) community node for [DataXAPI](https://dataxapi.com/?ref=n8n): public data from Douyin, Xiaohongshu (RedNote), WeChat Official Accounts and Channels, Weibo, Bilibili, Zhihu and Kuaishou, plus the Douyin trend index, Xiaohongshu PGY, Douyin Xingtu, TikTok, YouTube, X and Reddit, in workflows and AI agents. Use 34 ready operations or pass a synchronous endpoint ID to *Any Endpoint → Call*.
 
 - **No sign-in to your own platform accounts**, no cookies, no QR login.
 - **Pay per call; errors are not charged.** Each operation states its price; with *One Item per Page* output, `billing.amount` says what each call cost (US dollars).
@@ -22,7 +22,7 @@ See the [community nodes guide](https://docs.n8n.io/integrations/community-nodes
 
 ## Operations
 
-Pick a resource (the platform), then an operation. The first 30 are the endpoints DataXAPI's customers called most in the last 30 days.
+To search the US App Store for coffee apps, select *Any Endpoint → Call*, enter `app_store.apps.search` as the endpoint ID and use `{"query":"coffee","region":"us"}` as the JSON parameters. Check the [price](https://dataxapi.com/apis/app_store/apps/search/) before running the workflow.
 
 <!-- operations:start -->
 | Resource | Operation | What it returns | Price |
@@ -62,7 +62,9 @@ Pick a resource (the platform), then an operation. The first 30 are the endpoint
 | X (Twitter) | Post Search | Find X posts by search terms, most popular or newest first; the terms may use X's own search operators, such as from:handle. | $0.002 a call |
 | Reddit | Post Search | Get a page of Reddit posts matching a search, by relevance, newest or top score, optionally within a period. | $0.002 a call |
 | Any Endpoint | Find | Endpoints for a need described in plain words, with price and parameters | free |
-| Any Endpoint | Call | Any of the 237 endpoints by its ID | that endpoint's price |
+| Any Endpoint | Call | A synchronous endpoint by ID | that endpoint's price |
+
+Call supports 431 synchronous endpoints on 61 platforms in 7 categories (Social media, Creators, Ads, E-commerce, Search and SEO, Apps and reviews, Jobs and real estate). For the 62 asynchronous endpoints, use [MCP](https://dataxapi.com/mcp/) to get a quote and place a job.
 <!-- operations:end -->
 
 Live prices are on each endpoint's page at [dataxapi.com/apis](https://dataxapi.com/apis/?ref=n8n).
@@ -84,7 +86,7 @@ Errors stop the node with the DataXAPI error code and whether anything was charg
 - **Competitors' new WeChat articles into a sheet**: Schedule Trigger at 9:00 → WeChat Official Account *Articles* → a Code node drops the ones seen before → Google Sheets append. $0.02 a day per account.
 - **Xiaohongshu brand mentions, daily**: *Note Search* for your brand, sort `latest` → *Note Comments* on the most liked notes → an AI node sorts praise, complaints and questions → Slack or Feishu.
 - **Check demand before picking a topic**: Douyin *Trend-index Keyword Trends* for one to five keywords' daily search index → *Trend-index Related Keywords* → an AI node says which are rising.
-- **As an AI agent tool**: attach the node to an AI Agent and let the model fill fields with `{{ $fromAI('query', 'keywords to search for') }}`. For every endpoint, give the agent *Any Endpoint → Find* (free) and *Call*, or DataXAPI's remote MCP server (`https://api.dataxapi.com/mcp`) through the MCP Client Tool.
+- **As an AI agent tool**: attach the node to an AI Agent and let the model fill fields with `{{ $fromAI('query', 'keywords to search for') }}`. For synchronous endpoints, give the agent *Any Endpoint → Find* (free) and *Call*, or DataXAPI's remote MCP server (`https://api.dataxapi.com/mcp`) through the MCP Client Tool.
 
 Importable workflows are in [templates/](templates/README.md).
 

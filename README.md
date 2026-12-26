@@ -1,6 +1,6 @@
 # n8n-nodes-dataxapi
 
-Use [DataXAPI](https://dataxapi.com/?ref=n8n) in n8n to collect product listings and prices, search results, app reviews, jobs and social posts. Prices across DataXAPI start at $0.0003 per call.
+Use [DataXAPI](https://dataxapi.com/?ref=n8n) in n8n to collect product listings and prices, search results, app reviews, jobs and social posts. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=n8n) before making a paid call.
 
 Choose a preset for Douyin comments, Xiaohongshu notes or WeChat articles. For other data, use **Any Endpoint → Find** to look up an ID and parameters, then **Call** for a synchronous request. Use a DataXAPI key without signing in to the target platform. Select **One Item per Page** to read the amount in USD from `billing.amount`.
 

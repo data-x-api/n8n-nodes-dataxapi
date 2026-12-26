@@ -1,6 +1,6 @@
 # n8n-nodes-dataxapi（中文说明）
 
-[DataXAPI](https://dataxapi.com/zh/?ref=n8n) 让 n8n 工作流直接查商品和标价、搜索结果、应用评价、招聘信息和社媒内容。全站每次 $0.0003 起，具体单价见接口页。
+[DataXAPI](https://dataxapi.com/zh/?ref=n8n) 让 n8n 工作流直接查商品和标价、搜索结果、应用评价、招聘信息和社媒内容。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=n8n)。
 
 想跟踪抖音评论、小红书笔记或公众号文章，可以选预设操作。想搜商品或职位，先用 **Any Endpoint → Find** 查编号和参数，再用 **Call** 调用同步接口。用 DataXAPI Key 即可，无需登录目标平台。选择 **One Item per Page** 可在 `billing.amount` 查看该页金额（美元）。
 

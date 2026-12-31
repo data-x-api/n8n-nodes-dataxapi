@@ -1,4 +1,4 @@
-// Written by scripts/generate-operations.mjs from DataXAPI's catalog 25282316053e765a, price book 196.
+// Written by scripts/generate-operations.mjs from DataXAPI's catalog d47997e3f68b38b0, price book 197.
 // Do not edit by hand: run the script again.
 
 import type { Operation, Resource } from './types';

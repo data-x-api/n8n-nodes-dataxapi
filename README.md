@@ -1,6 +1,8 @@
 # n8n-nodes-dataxapi
 
-Use [DataXAPI](https://dataxapi.com/?ref=n8n) in n8n to collect product listings and prices, search results, app reviews, jobs and social posts. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=n8n) before making a paid call.
+Build a daily Douyin hot list, export Xiaohongshu comments or send new WeChat articles to Feishu with [DataXAPI](https://dataxapi.com/?ref=n8n). A page of Douyin comments costs $0.002. You can also collect product prices, search results, app reviews and job listings. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=n8n) before making a paid call.
+
+Pay per call. Failed calls are free. Eligible new accounts get $0.10 in trial credit without a card. Top up by card, Alipay or WeChat Pay on desktop.
 
 Choose a preset for Douyin comments, Xiaohongshu notes or WeChat articles. For other data, use **Any Endpoint → Find** to look up an ID and parameters, then **Call** for a synchronous request. Use a DataXAPI key without signing in to the target platform. Select **One Item per Page** to read the amount in USD from `billing.amount`.
 
@@ -17,6 +19,26 @@ See the [community nodes guide](https://docs.n8n.io/integrations/community-nodes
 1. Create an API key at <https://dataxapi.com/console/keys/?ref=n8n>.
 2. In n8n, add a **DataXAPI API** credential and paste the key (it starts with `dx_`).
 3. n8n tests the credential with `GET https://api.dataxapi.com/v1/account`, which is free.
+
+## Social media workflows
+
+Prices below are in USD as of 2027-01-01. Each new page is a separate call. Use **One Item per Page** to check the receipt and **One Item per Result** to pass individual records to the next node.
+
+### How do I collect and analyze the Douyin hot list every day?
+
+DataXAPI returns ranked search terms and heat scores without a Douyin login. Run `douyin.trends.list` once ($0.002), keep the top three terms by rank and pass each name to `douyin.videos.search` ($0.02 per page). Use Schedule Trigger to save a daily snapshot. One page per term costs $0.062 including the board. Compare ranks by term and group the videos by topic.
+
+### How do I export public comments from multiple videos and notes?
+
+DataXAPI reads public comments and timestamps without signing in to Douyin or Xiaohongshu. Map each video ID to `douyin.videos.comments.list` ($0.002 per page) or each note ID to `xiaohongshu.notes.comments.list` ($0.02 per page). Disable Return All, set a result limit, and deduplicate by platform, post ID and comment ID. A result limit can span several pages.
+
+### How do I send only new WeChat articles to Feishu?
+
+DataXAPI lists public article titles, timestamps and links without a WeChat login. Schedule `wechat_mp.accounts.articles.list` with the original account ID ($0.02 per page) and page back to the last saved link. Keep the first run as a baseline. Send new links through a Feishu bot and mark them as sent only after delivery succeeds.
+
+### Can a small team monitor brand mentions on a budget?
+
+DataXAPI returns public Weibo posts matching a brand name without a Weibo login. Use `weibo.posts.search` with the brand as `query` ($0.002 per page). Five terms, twice daily, one page each for 30 days cost $0.60 in data fees. Filter duplicate posts before sending an alert.
 
 ## Operations
 

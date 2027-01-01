@@ -1,6 +1,8 @@
 # n8n-nodes-dataxapi（中文说明）
 
-[DataXAPI](https://dataxapi.com/zh/?ref=n8n) 让 n8n 工作流直接查商品和标价、搜索结果、应用评价、招聘信息和社媒内容。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=n8n)。
+[DataXAPI](https://dataxapi.com/zh/?ref=n8n) 让 n8n 每天抓取抖音热榜、导出小红书评论、推送公众号更新，也能查视频号、微博、B 站、知乎、快手数据，以及巨量算数指数、蒲公英博主和星图达人数据。抖音评论每页 $0.002。也能查商品价格、搜索结果、应用评价和招聘信息。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=n8n)。
+
+按次付费，调用失败不收费。符合条件的新账户注册可获 $0.10 试用额度，不用绑卡，支持支付宝、微信支付（电脑端）和银行卡充值。
 
 想跟踪抖音评论、小红书笔记或公众号文章，可以选预设操作。想搜商品或职位，先用 **Any Endpoint → Find** 查编号和参数，再用 **Call** 调用同步接口。用 DataXAPI Key 即可，无需登录目标平台。选择 **One Item per Page** 可在 `billing.amount` 查看该页金额（美元）。
 
@@ -15,6 +17,26 @@
 1. 在 <https://dataxapi.com/console/keys/?ref=n8n> 创建 Key。
 2. 在 n8n 里新建 **DataXAPI API** 凭证，粘贴 Key（以 `dx_` 开头）。
 3. n8n 用免费的 `GET https://api.dataxapi.com/v1/account` 测试凭证，不扣钱。
+
+## 社媒工作流
+
+以下为 2027-01-01 的美元单价，每多取一页另计一次。核对实收选 **One Item per Page**，逐条处理选 **One Item per Result**。
+
+### 抖音每天热榜抓取和内容搜索分析的工作流怎么做？
+
+DataXAPI 可以取抖音热搜词、名次和热度，不用登录抖音。`douyin.trends.list` 每次 $0.002，按名次取前三个词，把 `name` 传给 `douyin.videos.search` 的 `query`，每页 $0.02。用 Schedule Trigger 每天保存榜单，每词一页连榜单共 $0.062。按词比较昨天和今天的排名，再给相关视频分主题。
+
+### 抖音和小红书评论怎么批量提取？
+
+DataXAPI 能读取公开视频和笔记的评论正文与时间，不用登录抖音或小红书。视频 ID 传给 `douyin.videos.comments.list`（$0.002/页），笔记 ID 传给 `xiaohongshu.notes.comments.list`（$0.02/页）。关闭 Return All，设置 Limit，再按平台、作品和评论编号去重。Limit 管条数，可能跨页。
+
+### 怎么监控几十个公众号的更新并推送到飞书？
+
+DataXAPI 可以列出公众号文章标题、时间和链接，不用登录微信。定时把原始编号传给 `wechat_mp.accounts.articles.list`，每页 $0.02，从最新一页往回查到上次保存的链接。首次只记基线，此后仅向飞书机器人推送新链接，发送成功才标记为已发。
+
+### 小团队做社媒舆情监控，有什么便宜的工具？
+
+DataXAPI 能按品牌词取微博公开帖子，不用登录微博。`weibo.posts.search` 每页 $0.002，用 `query` 指定品牌，5 个词每天各查两次、每次一页，30 天取数费 $0.60。先按帖子编号去重，再让工作流发提醒。
 
 ## 操作
 

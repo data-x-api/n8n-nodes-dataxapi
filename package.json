@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-dataxapi",
-	"version": "0.3.3",
+	"version": "0.3.4",
 	"description": "DataXAPI for n8n brings product listings, prices, search results, app reviews, job listings and social posts into workflows. Use a preset or call a synchronous endpoint by ID.",
 	"license": "MIT",
 	"homepage": "https://github.com/data-x-api/n8n-nodes-dataxapi#readme",

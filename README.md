@@ -1,6 +1,8 @@
 # n8n-nodes-dataxapi
 
-Build a daily Douyin hot list, export Xiaohongshu comments or send new WeChat articles to Feishu with [DataXAPI](https://dataxapi.com/?ref=n8n). No platform login is required. A page of Douyin comments costs $0.002. You can also collect product prices, search results, app reviews and job listings. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=n8n) before making a paid call.
+Build a daily Douyin hot list, export Xiaohongshu comments or send new WeChat articles to Feishu with [DataXAPI](https://dataxapi.com/?ref=n8n). A page of Douyin comments costs $0.002. You can also collect product prices, search results, app reviews and job listings. Check the [live catalog and unit prices](https://dataxapi.com/apis/?ref=n8n) before making a paid call.
+
+Pay per call. Failed calls are free. Eligible new accounts get $0.10 in trial credit without a card. Top up by card, Alipay or WeChat Pay on desktop.
 
 Choose a preset for Douyin comments, Xiaohongshu notes or WeChat articles. For other data, use **Any Endpoint → Find** to look up an ID and parameters, then **Call** for a synchronous request. Use a DataXAPI key without signing in to the target platform. Select **One Item per Page** to read the amount in USD from `billing.amount`.
 

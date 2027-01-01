@@ -1,6 +1,8 @@
 # n8n-nodes-dataxapi（中文说明）
 
-[DataXAPI](https://dataxapi.com/zh/?ref=n8n) 让 n8n 每天查抖音热榜、导出小红书评论、推送公众号更新，不用登录平台账号。抖音评论每页 $0.002。也能查商品价格、搜索结果、应用评价和招聘信息。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=n8n)。
+[DataXAPI](https://dataxapi.com/zh/?ref=n8n) 让 n8n 每天抓取抖音热榜、导出小红书评论、推送公众号更新，也能查视频号、微博、B 站、知乎、快手数据，以及巨量算数指数、蒲公英博主和星图达人数据。抖音评论每页 $0.002。也能查商品价格、搜索结果、应用评价和招聘信息。单价见[实时接口目录](https://dataxapi.com/zh/apis/?ref=n8n)。
+
+按次付费，调用失败不收费。符合条件的新账户注册可获 $0.10 试用额度，不用绑卡，支持支付宝、微信支付（电脑端）和银行卡充值。
 
 想跟踪抖音评论、小红书笔记或公众号文章，可以选预设操作。想搜商品或职位，先用 **Any Endpoint → Find** 查编号和参数，再用 **Call** 调用同步接口。用 DataXAPI Key 即可，无需登录目标平台。选择 **One Item per Page** 可在 `billing.amount` 查看该页金额（美元）。
 

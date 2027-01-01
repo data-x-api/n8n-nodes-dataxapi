@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Added daily trends, public comment exports, WeChat alerts and monitoring costs to both workflow guides.
+
 ## 0.3.3
 
 - Any Endpoint sends URL lists as JSON in a single POST request for Google redirect link resolution.

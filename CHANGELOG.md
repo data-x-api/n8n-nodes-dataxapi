@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5
+
+- The npm distribution ships the Chinese guide as both README.md and README.zh-CN.md so the package page and registry show the same text. The repository retains both languages.
+
 ## 0.3.4
 
 - Added daily trends, public comment exports, WeChat alerts and monitoring costs to both workflow guides.
